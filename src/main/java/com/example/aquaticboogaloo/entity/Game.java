@@ -18,14 +18,12 @@ import java.util.Set;
 @Getter
 @Setter
 public class Game {
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
     @Column(nullable = false)
     private String title;
-
     private String description;
     private String avatarUrl;
 
@@ -64,9 +62,9 @@ public class Game {
     private int currentTurn = 0;
 
     // if all players commited actions -> force next turn
-    private boolean forceNextTurn = true;
+    private boolean forceNextTurn = false;
 
-    private Integer remainTurns = 10;
+    private Integer remainTurns;
     private Instant endsAt;
     private Instant turnAdvanceAt;
 

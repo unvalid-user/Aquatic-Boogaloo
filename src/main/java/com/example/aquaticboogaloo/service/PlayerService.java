@@ -22,6 +22,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 
+import java.util.List;
+
 import static com.example.aquaticboogaloo.exception.ExceptionMessage.*;
 import static com.example.aquaticboogaloo.util.EntityConst.*;
 
@@ -148,5 +150,11 @@ public class PlayerService {
         );
 
         return info;
+    }
+
+    public List<PlayerResponse> getGamePlayers(Long gameId) {
+        Game game = gameService.findGameById(gameId);
+
+        return game.getPlayers().stream().map(playerMapper::toResponse).toList();
     }
 }
