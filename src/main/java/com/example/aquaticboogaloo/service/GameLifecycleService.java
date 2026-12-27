@@ -193,11 +193,9 @@ public class GameLifecycleService {
 
         if (
                 (game.getRemainTurns() != null && game.getRemainTurns() <= 0)
-                || alivePlayers.isEmpty()
+                || alivePlayers.size() < 2
         ) {
-            game.setStatus(GameStatus.ENDED);
-            game.setEndsAt(Instant.now());
-            game.setTurnAdvanceAt(null);
+            endGame(game);
         } else {
             game.setStatus(GameStatus.ACTIVE);
         }
@@ -281,5 +279,11 @@ public class GameLifecycleService {
         bonus.setQuantity(quantity);
 
         player.addBonus(bonus);
+    }
+
+    private void endGame(Game game) {
+        game.setStatus(GameStatus.ENDED);
+        game.setEndsAt(Instant.now());
+        game.setTurnAdvanceAt(null);
     }
 }

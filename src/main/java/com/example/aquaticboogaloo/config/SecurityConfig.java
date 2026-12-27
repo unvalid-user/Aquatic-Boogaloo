@@ -46,11 +46,11 @@ public class SecurityConfig {
                 .exceptionHandling(errors -> errors
                         .defaultAuthenticationEntryPointFor(
                                 (request, response, exception) -> {
-                                        response.setStatus(401);
-                                        response.setContentType("application/json");
-                                        response.getWriter().write("{\"message\":\"Authentication required\"}");
+                                    response.setStatus(401);
+                                    response.setContentType("application/json");
+                                    response.getWriter().write("{\"message\":\"Authentication required\"}");
                                     },
-                        request -> request.getRequestURI().startsWith("/api/")
+                                request -> request.getRequestURI().startsWith("/api/")
                         )
                 )
                 .oauth2Login(oauth -> oauth

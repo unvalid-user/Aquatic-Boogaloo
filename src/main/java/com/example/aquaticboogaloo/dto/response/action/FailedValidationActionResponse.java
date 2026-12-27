@@ -14,6 +14,10 @@ public class FailedValidationActionResponse {
     public FailedValidationActionResponse(ActionRequest ar) {
         actionRequest = ar;
     }
+    public FailedValidationActionResponse(ActionRequest ar, List<String> causes) {
+        actionRequest = ar;
+        causeMessages = causes;
+    }
 
     public void addAllCauses(List<String> messages) {
         if (messages == null || messages.isEmpty()) return;

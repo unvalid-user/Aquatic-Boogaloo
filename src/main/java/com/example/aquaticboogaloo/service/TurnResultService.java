@@ -60,10 +60,10 @@ public class TurnResultService {
         actions.stream()
                 .filter(a -> a.getStatus() == ActionStatus.COMPLETED)
                 .forEach(a -> completed.put(a.getId(), a));
-        if (playerId != null) {
-            actionRepository.findByActor_IdAndResultAtTurn(playerId, turn)
-                    .forEach(a -> completed.put(a.getId(), a));
-        }
+//        if (playerId != null) {
+//            actionRepository.findByActor_IdAndResultAtTurn(playerId, turn)
+//                    .forEach(a -> completed.put(a.getId(), a));
+//        }
 
         TurnResultResponse response = new TurnResultResponse();
         response.setTurnNumber(turn);

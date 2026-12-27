@@ -41,9 +41,9 @@ public class Game {
 
     @ManyToMany
     @JoinTable(
-        name = "game_moderators",
-        joinColumns = @JoinColumn(name = "game_id"),
-        inverseJoinColumns = @JoinColumn(name = "user_id")
+            name = "game_moderators",
+            joinColumns = @JoinColumn(name = "game_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
     )
     private Set<User> moderators = new HashSet<>();
 

@@ -13,5 +13,5 @@ public class GameFieldResponse {
     private List<ShipResponse> ships;
     private List<MineResponse> mines;
     private List<ScanResponse> scans;
-    private List<KnownCellResponse> attacks;
+    private List<KnownCellResponse> attacks = List.of();
 }

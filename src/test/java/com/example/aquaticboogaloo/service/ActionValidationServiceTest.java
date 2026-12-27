@@ -16,6 +16,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,8 +37,11 @@ public class ActionValidationServiceTest {
     @Mock
     private ActionMapper actionMapper;
 
+    @Autowired
+    private ActionValidator actionValidator;
+
     @InjectMocks
-    private ActionValidationService actionValidationService;
+    private ActionCreationService actionValidationService;
 
 
     @Test

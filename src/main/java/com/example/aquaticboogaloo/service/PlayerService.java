@@ -106,12 +106,14 @@ public class PlayerService {
                 new ResourceNotFoundException(Player_.class_.getName(), ID, playerId));
     }
 
+    @Transactional
     public void subtractPlayerEnergy(Long playerId, int energyAmount) {
         int rows = playerRepository.subtractPlayerEnergy(playerId, energyAmount);
 
         if (rows < 1) throw new BadRequestException(INSUFFICIENT_ENERGY);
     }
 
+    @Transactional
     public void addPlayerEnergy(Long playerId, int energyAmount) {
         int rows = playerRepository.addPlayerEnergy(playerId, energyAmount);
 
@@ -122,6 +124,7 @@ public class PlayerService {
         return playerRepository.countByGame_IdAndStatus(gameId, PlayerStatus.PLANNING);
     }
 
+    @Transactional
     public void removePlayerById(Long playerId) {
         int rows = playerRepository.deleteByIdAndGameStatus(playerId, GameStatus.NEW);
 

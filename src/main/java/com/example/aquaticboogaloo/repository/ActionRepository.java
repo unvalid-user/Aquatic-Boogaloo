@@ -29,5 +29,5 @@ public interface ActionRepository extends JpaRepository<Action, Long> {
 
     List<Action> findByCreatedAtTurn(int createdAtTurn);
 
-    List<Action> findByActor_IdAndResultAtTurn(Long playerId, int resultAtTurn);
+//    List<Action> findByActor_IdAndResultAtTurn(Long playerId, int resultAtTurn);
 }

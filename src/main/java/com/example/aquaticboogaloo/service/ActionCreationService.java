@@ -48,7 +48,7 @@ public class ActionCreationService {
         for (ActionRequest actionRequest : actionRequests) {
             var errors = actionValidator.validateActionRequest(actionRequest, player);
             if (!errors.isEmpty()) {
-                var failedValidation = new FailedValidationActionResponse(actionRequest);
+                var failedValidation = new FailedValidationActionResponse(actionRequest, errors);
                 response.add(failedValidation);
                 continue;
             }

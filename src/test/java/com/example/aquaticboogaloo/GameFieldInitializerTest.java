@@ -4,7 +4,7 @@ import com.example.aquaticboogaloo.entity.Game;
 import com.example.aquaticboogaloo.entity.GameRuleset;
 import com.example.aquaticboogaloo.entity.Player;
 import com.example.aquaticboogaloo.entity.field_objects.Ship;
-import com.example.aquaticboogaloo.service.GameFieldInitializer;
+import com.example.aquaticboogaloo.service.field_initializer.GameFieldInitializer;
 import org.junit.jupiter.api.Test;
 
 import java.util.LinkedList;

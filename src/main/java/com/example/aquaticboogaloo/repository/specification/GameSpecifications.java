@@ -37,8 +37,16 @@ public class GameSpecifications {
     }
 
     private static Specification<Game> withModeratorId(Long userId) {
-        return (root, query, cb) ->
-                cb.equal(root.join(Game_.moderators).get(User_.id), userId);
+        return (root, query, cb) -> {
+            var subquery = query.subquery(Integer.class);
+            var game = subquery.correlate(root);
+            var moderator = game.join(Game_.moderators);
+
+            subquery.select(cb.literal(1))
+                    .where(cb.equal(moderator.get(User_.id), userId));
+
+            return cb.exists(subquery);
+        };
     }
 
     private static Specification<Game> withHostId(Long userId) {
