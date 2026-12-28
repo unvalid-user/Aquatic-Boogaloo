@@ -14,4 +14,12 @@ public class GameFieldResponse {
     private List<MineResponse> mines;
     private List<ScanResponse> scans;
     private List<KnownCellResponse> attacks = List.of();
+
+    public void setFieldWidth(Integer fieldWidth) {
+        this.fieldWidth = fieldWidth == null ? 0 : fieldWidth;
+    }
+
+    public void setFieldHeight(Integer fieldHeight) {
+        this.fieldHeight = fieldHeight == null ? 0 : fieldHeight;
+    }
 }

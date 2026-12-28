@@ -9,10 +9,12 @@ import com.example.aquaticboogaloo.dto.response.GameRulesetResponse;
 import com.example.aquaticboogaloo.dto.response.field.GameFieldResponse;
 import com.example.aquaticboogaloo.entity.Game;
 import com.example.aquaticboogaloo.entity.Player;
+import com.example.aquaticboogaloo.entity.enums.GameStatus;
 import com.example.aquaticboogaloo.entity.enums.ShipStatus;
 import com.example.aquaticboogaloo.entity.field_objects.Mine;
 import com.example.aquaticboogaloo.entity.field_objects.Scan;
 import com.example.aquaticboogaloo.entity.field_objects.Ship;
+import com.example.aquaticboogaloo.exception.BadRequestException;
 import com.example.aquaticboogaloo.repository.GameRepository;
 import com.example.aquaticboogaloo.repository.specification.GameSpecifications;
 import com.example.aquaticboogaloo.util.Point;
@@ -26,6 +28,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import static com.example.aquaticboogaloo.exception.ExceptionMessage.WRONG_GAME_STATE;
 
 @Service
 @RequiredArgsConstructor
@@ -98,6 +102,10 @@ public class GameResponseService {
     public GameFieldResponse buildGameFieldResponseForModeratorView(Long gameId, Long userId) {
         Game game = gameService.findGameByIdAndHostIdOrModeratorId(gameId, userId);
 
+        // TODO
+        if (game.getStatus() == GameStatus.NEW)
+            throw new BadRequestException(WRONG_GAME_STATE);
+
         List<Ship> ships = shipService.findGameShips(gameId);
         List<Mine> mines = mineService.findGameMines(gameId);
         List<Scan> scans = scanService.findGameScans(gameId);
@@ -111,6 +119,11 @@ public class GameResponseService {
 //            throw new AccessDeniedException();
 //        }
         Game game = player.getGame();
+
+        // TODO
+        if (game.getStatus() == GameStatus.NEW)
+            throw new BadRequestException(WRONG_GAME_STATE);
+
         final int visionRadius = game.getRuleset().getVisionRadius();
 
         List<Ship> ships = player.getShips();
