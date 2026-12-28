@@ -2,104 +2,79 @@ package com.example.aquaticboogaloo.mapper;
 
 import com.example.aquaticboogaloo.dto.mapper.field_object.FieldObjectMapper;
 import com.example.aquaticboogaloo.dto.mapper.field_object.FieldObjectMapperImpl;
-import com.example.aquaticboogaloo.dto.response.field.MineResponse;
-import com.example.aquaticboogaloo.dto.response.field.ScanResponse;
-import com.example.aquaticboogaloo.dto.response.field.ShipResponse;
+import com.example.aquaticboogaloo.dto.response.field.ShipCellResponse;
 import com.example.aquaticboogaloo.entity.Player;
-import com.example.aquaticboogaloo.entity.User;
-import com.example.aquaticboogaloo.entity.enums.ActionStatus;
 import com.example.aquaticboogaloo.entity.enums.ActionType;
-import com.example.aquaticboogaloo.entity.field_objects.Mine;
+import com.example.aquaticboogaloo.entity.enums.ShipStatus;
+import com.example.aquaticboogaloo.entity.enums.ShipType;
 import com.example.aquaticboogaloo.entity.field_objects.Scan;
-import com.example.aquaticboogaloo.entity.field_objects.Ship;
 import org.junit.jupiter.api.Test;
-
-import java.util.Random;
-import java.util.UUID;
 
 import static com.example.aquaticboogaloo.util.EntityBuilder.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
-
-public class FieldObjectMapperTest {
+class FieldObjectMapperTest {
     private final FieldObjectMapper mapper = new FieldObjectMapperImpl();
-
-    private static final long randomLongBound = 100000;
-    private final Random random = new Random();
-    private Long randomLong() { return random.nextLong(randomLongBound); }
+    private final Player owner = new Player();
 
     @Test
     void shipToShipResponse() {
-        Ship ship = buildShip();
-        ShipResponse response = mapper.toResponse(ship);
+        owner.setId(11L);
+        var ship = shipWithTwoCells(2, 6);
+        ship.setId(12L);
+        ship.setStatus(ShipStatus.DAMAGED);
+        ship.getShipCells().getFirst().setId(13L);
+        ship.getShipCells().getFirst().setDestroyed(true);
+        ship.getShipCells().getLast().setId(14L);
+        owner.addShip(ship);
 
-        assertThat(response.getId()).isEqualTo(ship.getId());
-        assertThat(response.getPlayerId()).isEqualTo(ship.getOwner().getId());
-        assertThat(response.getShipCells().size()).isEqualTo(2);
-        assertThat(response.getShipCells().get(0).getId()).isEqualTo(ship.getShipCells().get(0).getId());
+        var response = mapper.toResponse(ship);
+
+        assertThat(response.getId()).isEqualTo(12L);
+        assertThat(response.getPlayerId()).isEqualTo(11L);
+        assertThat(response.getType()).isEqualTo(ShipType.K2);
+        assertThat(response.getStatus()).isEqualTo(ShipStatus.DAMAGED);
+        assertThat(response.getShipCells())
+                .extracting(ShipCellResponse::getId, ShipCellResponse::getLocationX,
+                        ShipCellResponse::getLocationY, ShipCellResponse::isDestroyed)
+                .containsExactlyInAnyOrder(tuple(13L, 2, 6, true), tuple(14L, 2, 5, false));
     }
 
     @Test
     void mineToMineResponse() {
-        Mine mine = buildMine();
-        MineResponse response = mapper.toResponse(mine);
+        owner.setId(21L);
+        var mine = mine(4, 6, 1);
+        mine.setId(22L);
+        mine.getAction().setId(23L);
+        owner.addAction(mine.getAction());
 
-        assertThat(response.getObjectId()).isEqualTo(mine.getId());
-        assertThat(response.getPlayerId()).isEqualTo(mine.getAction().getActor().getId());
+        var response = mapper.toResponse(mine);
+
+        assertThat(response.getObjectId()).isEqualTo(22L);
+        assertThat(response.getPlayerId()).isEqualTo(21L);
+        assertThat(response.getLocationX()).isEqualTo(4);
+        assertThat(response.getLocationY()).isEqualTo(6);
     }
 
     @Test
     void scanToScanResponse() {
-        Scan scan = buildScan();
-        ScanResponse response = mapper.toResponse(scan);
-
-        assertThat(response.getObjectId()).isEqualTo(scan.getId());
-        assertThat(response.getPlayerId()).isEqualTo(scan.getAction().getActor().getId());
-    }
-
-    private Scan buildScan() {
+        owner.setId(31L);
         Scan scan = new Scan();
-        scan.setId(randomLong());
-        scan.setMinesNumber(5);
+        scan.setId(32L);
+        scan.setAction(action(ActionType.PLACE_SCAN, 7, 8, 1));
+        scan.getAction().setId(33L);
+        owner.addAction(scan.getAction());
+        scan.setMinesNumber(2);
         scan.setShipCellsNumber(3);
-        scan.setExpirationTurn(6);
-        scan.setAction(action(ActionType.PLACE_SCAN, 5, 5, 5));
-        buildPlayerWithUser().addAction(scan.getAction());
-        scan.getAction().setId(randomLong());
-        scan.getAction().setStatus(ActionStatus.COMPLETED);
 
-        return scan;
-    }
+        var response = mapper.toResponse(scan);
 
-
-    private Ship buildShip() {
-        Ship ship = shipWithTwoCells(5, 6);
-        ship.setId(randomLong());
-        ship.getShipCells().forEach(sc -> sc.setId(randomLong()));
-
-        buildPlayerWithUser().addShip(ship);
-
-        return ship;
-    }
-
-    private Mine buildMine() {
-        int turnNumber = 5;
-        Mine mine = mine(4, 6, turnNumber);
-        mine.setId(randomLong());
-        mine.getAction().setId(randomLong());
-
-        buildPlayerWithUser().addAction(mine.getAction());
-
-        return mine;
-    }
-
-    private Player buildPlayerWithUser() {
-        User user = new User(UUID.randomUUID().toString());
-        user.setId(randomLong());
-
-        Player player = player(user);
-        player.setId(randomLong());
-
-        return player;
+        assertThat(response.getObjectId()).isEqualTo(32L);
+        assertThat(response.getPlayerId()).isEqualTo(31L);
+        assertThat(response.getLocationX()).isEqualTo(7);
+        assertThat(response.getLocationY()).isEqualTo(8);
+        assertThat(response.getMinesNumber()).isEqualTo(2);
+        assertThat(response.getShipCellsNumber()).isEqualTo(3);
     }
 }

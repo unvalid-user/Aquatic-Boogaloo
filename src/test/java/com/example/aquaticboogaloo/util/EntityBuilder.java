@@ -1,15 +1,36 @@
 package com.example.aquaticboogaloo.util;
 
 import com.example.aquaticboogaloo.entity.Action;
+import com.example.aquaticboogaloo.entity.BonusAction;
+import com.example.aquaticboogaloo.entity.Game;
 import com.example.aquaticboogaloo.entity.Player;
 import com.example.aquaticboogaloo.entity.User;
 import com.example.aquaticboogaloo.entity.enums.ActionStatus;
 import com.example.aquaticboogaloo.entity.enums.ActionType;
+import com.example.aquaticboogaloo.entity.enums.GameStatus;
 import com.example.aquaticboogaloo.entity.enums.PlayerStatus;
 import com.example.aquaticboogaloo.entity.enums.ShipType;
 import com.example.aquaticboogaloo.entity.field_objects.*;
 
 public class EntityBuilder {
+    public static Game activeGame(User host, Player... players) {
+        Game game = Game.buildWithRuleset(host);
+        game.setTitle("Test game");
+        game.setStatus(GameStatus.ACTIVE);
+        game.setCurrentTurn(1);
+        game.setFieldWidth(10);
+        game.setFieldHeight(10);
+        for (Player player : players) game.addPlayer(player);
+        return game;
+    }
+
+    public static BonusAction bonus(ActionType type, int quantity) {
+        BonusAction bonus = new BonusAction();
+        bonus.setType(type);
+        bonus.setQuantity(quantity);
+        return bonus;
+    }
+
     public static Player player(User user) {
         Player player = new Player();
         player.setUser(user);
