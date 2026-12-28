@@ -46,7 +46,6 @@ spring:
       ddl-auto: ${DDL_AUTO:update}
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
     show-sql: true
 
@@ -54,3 +53,6 @@ spring:
     web:
       pageable:
         default-page-size: 30
+
+aquatic:
+  schedule-delay-ms: 60000

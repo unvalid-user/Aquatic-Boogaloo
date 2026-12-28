@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 @Profile("local")
 @ConditionalOnProperty(name = "aquatic.local-test-login", havingValue = "true")
 @RestController
-@RequestMapping("/api/v1/dev")
+@RequestMapping("/api/v1/local")
 @RequiredArgsConstructor
 public class LocalTestController {
 
@@ -33,9 +33,9 @@ public class LocalTestController {
 
     @PostMapping("/login")
     public void login(
-        @Valid @RequestBody LoginRequest body,
-        HttpServletRequest request,
-        HttpServletResponse response
+            @Valid @RequestBody LoginRequest body,
+            HttpServletRequest request,
+            HttpServletResponse response
     ) {
         String discordId = "local:" + body.username();
         User user = users.findByDiscordUserId(discordId).orElseGet(() -> new User(discordId));
@@ -45,7 +45,7 @@ public class LocalTestController {
         var principal = new OAuth2UserPrincipal(user, authorities, Map.of("id", discordId), "id");
         var context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(
-            new UsernamePasswordAuthenticationToken(principal, null, authorities)
+                new UsernamePasswordAuthenticationToken(principal, null, authorities)
         );
         request.getSession();
         request.changeSessionId();

@@ -34,7 +34,7 @@ public class SecurityConfig {
                                 "/error",
                                 "/api/v1/session",
                                 "/api/v1/csrf",
-                                "/api/v1/dev/login",
+                                "/api/v1/local/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**"
